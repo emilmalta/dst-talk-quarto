@@ -23,7 +23,7 @@ cp "$here/project/_quarto.yml" "$work/_quarto.yml"
 # network, or unpushed changes).
 if [ "$num" -lt 2 ]; then
   rm -rf "${work:?}/_extensions"
-elif [ ! -d "$work/_extensions/topicpage" ]; then
+elif [ ! -d "$work/_extensions" ]; then
   if [ -n "${DEMO_LOCAL:-}" ]; then
     mkdir -p "$work/_extensions"
     cp -R "$root/_extensions/topicpage" "$root/_extensions/dst" \
