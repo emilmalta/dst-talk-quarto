@@ -44,5 +44,5 @@ fi
 
 cp "$src" "$work/index.qmd"
 echo "stage $n: $(basename "$src") -> $work/index.qmd"
-cd "$work" && quarto render --quiet
+cd "$work" && quarto render 2>&1 | grep -E "WARN|ERROR" || true
 echo "rendered: $work/_site/index.html"

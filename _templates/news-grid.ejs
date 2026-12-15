@@ -5,12 +5,13 @@
 ```{=html}
 <div class="news-grid">
 <% for (const item of items) { %>
-<a class="news-card" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+<% const tag = item.path ? "a" : "div" %>
+<<%- tag %> class="news-card"<% if (item.path) { %> href="<%- item.path %>"<% } %> <%= metadataAttrs(item) %>>
 <div class="news-card-date"><%= item.date %></div>
 <div class="news-card-title"><%= item.title %></div>
 <% if (item.image) { %><img src="<%- item.image %>" alt="" loading="lazy"><% } %>
 <div class="news-card-type"><%= item.type %></div>
-</a>
+</<%- tag %>>
 <% } %>
 </div>
 ```

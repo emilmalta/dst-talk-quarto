@@ -6,13 +6,14 @@
 */ %>
 ```{=html}
 <% for (const item of items) { %>
-<a class="latest-news" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+<% const tag = item.path ? "a" : "div" %>
+<<%- tag %> class="latest-news"<% if (item.path) { %> href="<%- item.path %>"<% } %> <%= metadataAttrs(item) %>>
 <div class="latest-news-image"><% if (item.image) { %><img src="<%- item.image %>" alt=""><% } %></div>
 <div class="latest-news-text">
 <div class="latest-news-date"><%= item.date %></div>
 <div class="latest-news-title"><%= item.title %></div>
 <div class="latest-news-flash"><%= item.description %></div>
 </div>
-</a>
+</<%- tag %>>
 <% } %>
 ```
