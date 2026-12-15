@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Usage: demo/stage.sh N        (N = 1 2 3 4 5 6 7a 7b 8)
+#
+# Puts the demo's work folder in the finished state of stage N and renders
+# it. Use it to rehearse, or to jump ahead if live typing goes wrong.
+# The work folder is a project of its own; set DEMO_WORK to move it.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(dirname "$here")"
+work="${DEMO_WORK:-$HOME/dst-talk-demo}"
+
+n="${1:?usage: stage.sh N (1 2 3 4 5 6 7a 7b 8)}"
+num="${n%%[ab]}"   # 7a -> 7, for the comparisons below
+src="$(ls "$here"/0"$n"-*.qmd 2>/dev/null | head -1)"
+[ -n "$src" ] || { echo "no stage $n in $here" >&2; exit 1; }
+
+mkdir -p "$work"
+cp "$here/project/_quarto.yml" "$work/_quarto.yml"
+
+# Stage 2 is `quarto add`. It runs once; stage 1 starts over. Set
+# DEMO_LOCAL=1 to copy the extensions from this checkout instead (no
+# network, or unpushed changes).
+if [ "$num" -lt 2 ]; then
+  rm -rf "${work:?}/_extensions"
+elif [ ! -d "$work/_extensions/topicpage" ]; then
+  if [ -n "${DEMO_LOCAL:-}" ]; then
+    mkdir -p "$work/_extensions"
+    cp -R "$root/_extensions/topicpage" "$root/_extensions/dst" \
+      "$root/_extensions/statgl" "$work/_extensions/"
+  else
+    (cd "$work" && quarto add emilmalta/dst-talk-quarto --no-prompt)
+  fi
+fi
+
+# Stage 6 brings the news: a yml of items, two templates, two images.
+rm -rf "${work:?}/nyheder" "${work:?}/_templates"
+if [ "$num" -ge 6 ]; then
+  mkdir -p "$work/nyheder"
+  cp "$here/project/nyheder/nyheder.yml" "$work/nyheder/"
+  cp -R "$root/nyheder/img" "$work/nyheder/"
+  cp -R "$root/_templates" "$work/"
+fi
+
+cp "$src" "$work/index.qmd"
+echo "stage $n: $(basename "$src") -> $work/index.qmd"
+cd "$work" && quarto render --quiet
+echo "rendered: $work/_site/index.html"

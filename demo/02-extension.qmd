@@ -1,0 +1,13 @@
+---
+title: Befolkningstal
+format: html
+---
+
+<!-- Stage 2: `quarto add emilmalta/dst-talk-quarto` has put the
+     extensions in _extensions/. Nothing on the page changes yet. -->
+
+::: intro
+Hvor mange bor der i Danmark, og bliver vi flere? Befolkningstallet tæller
+personer med folkeregisteradresse i Danmark og kan deles op efter blandt
+andet kommune, køn og alder.
+:::

@@ -1,0 +1,20 @@
+---
+title: Befolkningstal
+format: html
+---
+
+::: keyboxes
+{{< keybox FOLK1AM OMRÅDE=000 title="Befolkningstallet i Danmark" >}}
+
+{{< keybox FOLK1AM ALDER=">=100" aggregate=sum title="Antal personer på 100 år og derover" >}}
+:::
+
+::: intro
+Hvor mange bor der i Danmark, og bliver vi flere? Befolkningstallet tæller
+personer med folkeregisteradresse i Danmark og kan deles op efter blandt
+andet kommune, køn og alder.
+:::
+
+## Udvalgt statistik om Befolkningstal
+
+{{< dstchart FOLK1AM OMRÅDE=000 Tid=* title="Befolkningstallet den 1. i måneden" >}}
