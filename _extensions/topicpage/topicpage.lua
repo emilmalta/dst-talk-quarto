@@ -122,7 +122,7 @@ end
 
 -- -------------------------------------------------------------- dstchart
 
-local function dstchart(args, kwargs, meta)
+local function dstchart(args, kwargs, meta, raw_args, context)
   local id = str(args[1]) or fail("dstchart needs a table id")
   local ctype = str(kwargs.type) or "line"
   if ctype ~= "line" and ctype ~= "column" and ctype ~= "bar" and
@@ -161,10 +161,23 @@ local function dstchart(args, kwargs, meta)
     ["data-type"] = ctype,
     ["data-lang"] = lang,
   }
-  for _, k in ipairs({ "exclude", "sort", "top" }) do
+  for _, k in ipairs({ "aggregate", "exclude", "sort", "top" }) do
     if str(kwargs[k]) then attrs["data-" .. k] = str(kwargs[k]) end
   end
   if str(kwargs.subtitle) then attrs["data-fixed-subtitle"] = "true" end
+
+  -- Inside a paragraph (no blank line before the shortcode) a Div would
+  -- lose its attributes, so write the wrapper as raw HTML instead
+  if context == "inline" then
+    local keys, attr_html = {}, ""
+    for k in pairs(attrs) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for _, k in ipairs(keys) do
+      attr_html = attr_html .. string.format(' %s="%s"', k, esc(attrs[k]))
+    end
+    return pandoc.RawInline("html", string.format(
+      '<div class="dstchart is-loading"%s>%s</div>', attr_html, html))
+  end
 
   return pandoc.Div({ pandoc.RawBlock("html", html) },
     pandoc.Attr("", { "dstchart", "is-loading" }, attrs))

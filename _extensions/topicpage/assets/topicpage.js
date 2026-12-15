@@ -211,6 +211,21 @@
     return { rows, multi, time, decimals };
   }
 
+  // Collapses res to one row per value of `keep`, summing the rest
+  function sumOverAllBut(res, keep) {
+    const sums = new Map();
+    for (const r of res.rows) {
+      const code = r.codes[keep];
+      if (!sums.has(code)) {
+        sums.set(code, { codes: { [keep]: code },
+                         labels: { [keep]: r.labels[keep] }, value: null });
+      }
+      if (r.value != null) sums.get(code).value += r.value;
+    }
+    res.rows = [...sums.values()];
+    res.multi = res.multi.filter((d) => d.id === keep);
+  }
+
   function showError(el, lang, err) {
     console.error("[topicpage]", err);
     el.classList.remove("is-loading");
@@ -388,6 +403,11 @@
       const res = readJsonstat(await data(info, query, lang, "*"));
       if (type === "map") return await dstmap(el, info, res, lang);
 
+      // aggregate=sum adds up every varying variable except time, so
+      // ALDER=">=100" Tid=* gives one line
+      if (el.dataset.aggregate === "sum" && res.time) {
+        sumOverAllBut(res, res.time);
+      }
       if (res.multi.length === 0) throw new Error(t(lang).oneValue(id));
       if (res.multi.length > 2) {
         throw new Error(t(lang).tooManyVars(id, res.multi.map((m) => m.id).join(", ")));
