@@ -1,9 +1,0 @@
----
-title: "Flere over 100 år end nogensinde før"
-date: 2026-11-12
-description: "Antallet af personer på 100 år og derover har aldrig været højere."
----
-
-{{< keybox FOLK1AM ALDER=">=100" aggregate=sum title="Personer på 100 år og derover" >}}
-
-{{< dstchart FOLK1AM ALDER=">=100" aggregate=sum title="Personer på 100 år og derover, måned for måned" >}}

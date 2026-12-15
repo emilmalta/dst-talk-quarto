@@ -1,0 +1,7 @@
+---
+title: "Befolkningen er over 6 millioner"
+date: today
+description: "Danmark har aldrig haft flere indbyggere."
+---
+
+{{< keybox FOLK1AM >}}

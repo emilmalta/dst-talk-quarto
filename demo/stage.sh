@@ -11,18 +11,17 @@ root="$(dirname "$here")"
 work="${DEMO_WORK:-$HOME/dst-talk-demo}"
 
 n="${1:?usage: stage.sh N (1 2 3 4 5 6 7a 7b)}"
-# Stages 7a and 7b are stage 6 in another format
+# Stages 7a and 7b are stage 6 with a format line in the page
 case "$n" in
   7a) page=6; format=statgl-html ;;
   7b) page=6; format=dst-html ;;
-  *)  page="$n"; format=html ;;
+  *)  page="$n"; format="" ;;
 esac
 src="$(ls "$here"/0"$page"-*.qmd 2>/dev/null | head -1)"
 [ -n "$src" ] || { echo "no stage $n in $here" >&2; exit 1; }
 
 mkdir -p "$work"
-sed "s/^format: html$/format: $format/" "$here/project/_quarto.yml" \
-  > "$work/_quarto.yml"
+cp "$here/project/_quarto.yml" "$work/_quarto.yml"
 
 # Stage 2 is `quarto add`. It runs once; stage 1 starts over. Set
 # DEMO_LOCAL=1 to copy the extensions from this checkout instead (no
@@ -39,13 +38,19 @@ elif [ ! -d "$work/_extensions" ]; then
   fi
 fi
 
-# Stage 6 brings the news: three short posts in nyheder/
-rm -rf "${work:?}/nyheder"
+# Stage 6 brings the news: three short posts in news/
+rm -rf "${work:?}/news"
 if [ "$page" -ge 6 ]; then
-  cp -R "$here/project/nyheder" "$work/"
+  cp -R "$here/project/news" "$work/"
 fi
 
-cp "$src" "$work/index.qmd"
-echo "stage $n: $(basename "$src") as $format -> $work/index.qmd"
+if [ -n "$format" ]; then
+  sed "/^title:/a\\
+format: $format
+" "$src" > "$work/index.qmd"
+else
+  cp "$src" "$work/index.qmd"
+fi
+echo "stage $n: $(basename "$src") ${format:+as $format }-> $work/index.qmd"
 cd "$work" && quarto render 2>&1 | grep -E "WARN|ERROR" || true
 echo "rendered: $work/_site/index.html"

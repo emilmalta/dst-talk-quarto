@@ -1,0 +1,9 @@
+---
+title: "Flere over 100 år end nogensinde før"
+date: today
+description: "Antallet af personer på 100 år og derover har aldrig været højere."
+---
+
+{{< keybox FOLK1AM alder=">=100" aggregate="sum" title="Antal personer på 100 år og derover" >}}
+
+{{< dstchart FOLK1AM alder=">=100" aggregate="sum" >}}

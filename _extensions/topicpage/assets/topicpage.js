@@ -401,6 +401,9 @@
       const info = await tableinfo(id, lang);
       const query = JSON.parse(el.dataset.query || "{}");
       const res = readJsonstat(await data(info, query, lang, "*"));
+      if ("autoTitle" in el.querySelector(".dstchart-title").dataset) {
+        el.querySelector(".dstchart-title").textContent = info.text;
+      }
       if (type === "map") return await dstmap(el, info, res, lang);
 
       // aggregate=sum adds up every varying variable except time, so
@@ -447,10 +450,7 @@
         };
       });
 
-      // Title and "Tid: Nov 2026" subtitle, as on dst.dk
-      if ("autoTitle" in el.querySelector(".dstchart-title").dataset) {
-        el.querySelector(".dstchart-title").textContent = info.text;
-      }
+      // "Tid: Nov 2026" subtitle, as on dst.dk
       const varies = (id) => x.id === id || (series && series.id === id);
       if (!el.dataset.fixedSubtitle && res.time && !varies(res.time)) {
         el.querySelector(".dstchart-subtitle").textContent =

@@ -1,0 +1,7 @@
+---
+title: "Større urbanisering"
+date: today
+description: "Befolkningstallet i landets kommuner."
+---
+
+{{< dstchart FOLK1AM område=* tid=(1) type=map >}}

@@ -1,45 +1,37 @@
 ---
-title: Befolkningstal
+title: "Befolkningstal"
 ---
 
 ::: keyboxes
-{{< keybox FOLK1AM OMRÅDE=000 title="Befolkningstallet i Danmark" >}}
+{{< keybox FOLK1AM >}}
 
-{{< keybox FOLK1AM ALDER=">=100" aggregate=sum title="Antal personer på 100 år og derover" >}}
+{{< keybox FOLK1AM alder=">=100" aggregate="sum" title="Antal personer på 100 år og derover" >}}
 :::
-
-::: intro
-Hvor mange bor der i Danmark, og bliver vi flere? Befolkningstallet tæller
-personer med folkeregisteradresse i Danmark og kan deles op efter blandt
-andet kommune, køn og alder.
-:::
-
-## Udvalgt statistik om Befolkningstal
 
 ::: figurebox
 ### Udviklingen i antal indbyggere måned for måned
 Her kan du se den månedlige udvikling i antal indbyggere.
 
-{{< dstchart FOLK1AM OMRÅDE=000 Tid=* title="Befolkningstallet den 1. i måneden" >}}
+{{< dstchart FOLK1AM >}}
 :::
 
 ::: figurebox
 ### Udviklingen i antal indbyggere siden 1901
-Her kan du se befolkningstallet ved årets begyndelse siden 1901.
+Her kan du se den årlige udvikling i antal indbyggere siden 1901.
 
-{{< dstchart BEFOLK2 Tid=* title="Befolkningstallet ved årets begyndelse" >}}
+{{< dstchart BEFOLK2 >}}
 :::
 
 ::: figurebox
 ### Befolkningstallet fordelt efter alder
 Her kan du se det seneste befolkningstal fordelt efter alder.
 
-{{< dstchart FOLK1AM ALDER=* exclude=IALT Tid=(1) type=column title="Befolkningstallet fordelt efter alder" >}}
+{{< dstchart FOLK1AM alder=* tid=(1) exclude=IALT type=column >}}
 :::
 
 ::: figurebox
 ### Befolkningstallet fordelt efter kommuner
 Hold musen over en kommune for at se tallet.
 
-{{< dstchart FOLK1AM OMRÅDE=* Tid=(1) type=map title="Befolkningstallet fordelt efter kommuner" >}}
+{{< dstchart FOLK1AM område=* tid=(1) type=map >}}
 :::

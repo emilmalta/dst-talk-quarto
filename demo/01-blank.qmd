@@ -1,9 +1,3 @@
 ---
-title: Befolkningstal
+title: "Befolkningstal"
 ---
-
-::: intro
-Hvor mange bor der i Danmark, og bliver vi flere? Befolkningstallet tæller
-personer med folkeregisteradresse i Danmark og kan deles op efter blandt
-andet kommune, køn og alder.
-:::
