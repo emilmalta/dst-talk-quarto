@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!README.md"
+    - "!demo/"
+  resources:
+    - nyheder/img/
+
+lang: da
+
+website:
+  title: "Emnesider · demo"
+  announcement:
+    content: "**Demo, ikke en side fra Danmarks Statistik.** Tallene hentes fra Statistikbankens åbne API."
+    type: warning
+    dismissable: false
+    position: above-navbar
+  navbar:
+    left:
+      - text: "Befolkning"
+        href: befolkning/befolkningstal.qmd
+    right:
+      - text: "Om demoen"
+        href: index.qmd
+  sidebar:
+    style: docked
+    contents:
+      - section: "Befolkning"
+        contents:
+          - befolkning/befolkningstal.qmd
+          - befolkning/foedsler.qmd
+          - befolkning/doedsfald.qmd
+  page-footer:
+    left: "Demo, ikke en side fra Danmarks Statistik. Tal fra Statistikbankens åbne API."
+    right: "Bygget med [Quarto](https://quarto.org)"
+
+format:
+  dst-html:
+    toc: false
+    # no right margin column: dst.dk's content runs to the edge
+    page-layout: full

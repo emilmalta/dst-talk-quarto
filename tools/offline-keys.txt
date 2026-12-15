@@ -1,0 +1,21 @@
+tableinfo FOLK1AM da
+tableinfo BEFOLK2 da
+tableinfo FOD da
+tableinfo FOD11 da
+tableinfo FODIE da
+tableinfo DOD da
+tableinfo DODA1 da
+data {"table":"BEFOLK2","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["*"]}]}
+data {"table":"FOLK1AM","format":"JSONSTAT","lang":"da","variables":[{"code":"OMRÅDE","values":["000"]},{"code":"Tid","values":["*"]}]}
+data {"table":"FOLK1AM","format":"JSONSTAT","lang":"da","variables":[{"code":"OMRÅDE","values":["000"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOLK1AM","format":"JSONSTAT","lang":"da","variables":[{"code":"ALDER","values":[">=100"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOLK1AM","format":"JSONSTAT","lang":"da","variables":[{"code":"ALDER","values":["*"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOLK1AM","format":"JSONSTAT","lang":"da","variables":[{"code":"OMRÅDE","values":["*"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOD","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOD","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["*"]}]}
+data {"table":"FOD11","format":"JSONSTAT","lang":"da","variables":[{"code":"ALDER","values":["610"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"FOD11","format":"JSONSTAT","lang":"da","variables":[{"code":"ALDER","values":["610","611","617","612"]},{"code":"Tid","values":[">=1980"]}]}
+data {"table":"DOD","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["(1)"]}]}
+data {"table":"DOD","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["(-n+40)"]}]}
+data {"table":"DOD","format":"JSONSTAT","lang":"da","variables":[{"code":"ALDER","values":["*"]},{"code":"Tid","values":["(1)"]}]}
+data {"table":"DODA1","format":"JSONSTAT","lang":"da","variables":[{"code":"Tid","values":["(1)"]},{"code":"ÅRSAG","values":["*"]}]}

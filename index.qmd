@@ -1,0 +1,28 @@
+---
+title: Om demoen
+---
+
+**Dette er en demo, ikke en side fra Danmarks Statistik.** Siderne under
+*Befolkning* efterligner opbygningen af Danmarks Statistiks emnesider for at
+afprøve, hvordan sådan en side kan bygges med stock Quarto og en lille
+udvidelse.
+
+- Nøgletal og figurer hentes fra Statistikbankens åbne API
+  (api.statbank.dk), når siden åbnes i browseren.
+- Nyhederne nedenfor er opdigtede eksempler.
+
+Se [Befolkningstal](befolkning/befolkningstal.qmd) for at komme i gang.
+
+## Demo-nyheder
+
+### DEMO 1 {#demo-1}
+Opdigtet nyhed om befolkningstal.
+
+### DEMO 2 {#demo-2}
+Opdigtet analyse om fødsler og dødsfald.
+
+### DEMO 3 {#demo-3}
+Opdigtet nyhed om fødsler.
+
+### DEMO 4 {#demo-4}
+Opdigtet nyhed om dødsfald.

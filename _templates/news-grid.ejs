@@ -1,0 +1,16 @@
+<% /*
+  "Nyheder og publikationer": a grid of cards.
+  item.type is a custom field from nyheder/nyheder.yml (Nyt, Analyse, ...).
+*/ %>
+```{=html}
+<div class="news-grid">
+<% for (const item of items) { %>
+<a class="news-card" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+<div class="news-card-date"><%= item.date %></div>
+<div class="news-card-title"><%= item.title %></div>
+<% if (item.image) { %><img src="<%- item.image %>" alt="" loading="lazy"><% } %>
+<div class="news-card-type"><%= item.type %></div>
+</a>
+<% } %>
+</div>
+```

@@ -1,0 +1,88 @@
+---
+title: Fødsler
+listing:
+  - id: seneste-nyhed
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/latest-news.ejs
+    include:
+      topics: foedsler
+    sort: date desc
+    max-items: 1
+    date-format: "D.M.YYYY"
+  - id: alle-nyheder
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/news-grid.ejs
+    include:
+      topics: foedsler
+    sort: date desc
+    date-format: "D.M.YYYY"
+---
+
+::: keyboxes
+{{< keybox FOD title="Antal levendefødte" href="#udviklingen-i-antal-levendefødte" >}}
+
+{{< keybox FOD11 ALDER=610 title="Gennemsnitsalder for førstegangsfødende kvinder" href="#udviklingen-i-gennemsnitsalder" >}}
+:::
+
+::: intro
+Hvor mange børn bliver født om året, og hvor gamle er forældrene? Tallene
+omfatter børn født af mødre med folkeregisteradresse i Danmark.
+:::
+
+:::: band
+## Seneste nyhed om Fødsler
+
+::: {#seneste-nyhed}
+:::
+
+[Gå til alle nyheder og publikationer ↓](#nyheder-og-publikationer-om-fødsler)
+::::
+
+## Udvalgt statistik om Fødsler
+
+Et udvalg af tal om fødsler. Flere tal og egne udtræk finder du i
+Statistikbanken.
+
+::: figurebox
+### Udviklingen i antal levendefødte
+Her kan du se, hvor mange der bliver født om året.
+
+{{< dstchart FOD Tid=* type=line title="Antal levendefødte" >}}
+:::
+
+::: figurebox
+### Udviklingen i gennemsnitsalder
+Her kan du se, hvor gamle mødre og fædre er i gennemsnit, når de får børn.
+
+{{< dstchart FOD11 ALDER="610,611,617,612" Tid=">=1980" type=line title="Gennemsnitsalder for fødende kvinder og nybagte fædre" >}}
+:::
+
+::: docbox
+## Om statistikken: dokumentation, kilder og metode
+
+<details><summary>Fødsler</summary>
+
+Kort tekst om statistikken. Fyld i denne demo.
+
+</details>
+:::
+
+::: statbankbox
+## Brug for flere tal om Fødsler?
+
+Søg videre i Statistikbanken, fx efter moderens alder eller område.
+{{< sblink FODIE >}}
+:::
+
+::: contactbox
+## Kontaktperson for denne statistik
+
+**Navn Navnesen** (pladsholder)\
+Telefon: 00 00 00 00\
+Mail: navn@example.org
+:::
+
+## Nyheder og publikationer om Fødsler
+
+::: {#alle-nyheder}
+:::

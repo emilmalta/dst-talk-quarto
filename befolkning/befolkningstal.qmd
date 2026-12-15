@@ -1,0 +1,107 @@
+---
+title: Befolkningstal
+listing:
+  - id: seneste-nyhed
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/latest-news.ejs
+    include:
+      topics: befolkningstal
+    sort: date desc
+    max-items: 1
+    date-format: "D.M.YYYY"
+  - id: alle-nyheder
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/news-grid.ejs
+    include:
+      topics: befolkningstal
+    sort: date desc
+    date-format: "D.M.YYYY"
+---
+
+::: keyboxes
+{{< keybox FOLK1AM OMRÅDE=000 title="Befolkningstallet i Danmark" href="#udviklingen-i-antal-indbyggere-måned-for-måned" >}}
+
+{{< keybox FOLK1AM ALDER=">=100" aggregate=sum title="Antal personer på 100 år og derover" href="#befolkningstallet-fordelt-efter-alder" >}}
+:::
+
+::: intro
+Hvor mange bor der i Danmark, og bliver vi flere? Befolkningstallet tæller
+personer med folkeregisteradresse i Danmark og kan deles op efter blandt
+andet kommune, køn og alder.
+:::
+
+:::: band
+## Seneste nyhed om Befolkningstal
+
+::: {#seneste-nyhed}
+:::
+
+[Gå til alle nyheder og publikationer ↓](#nyheder-og-publikationer-om-befolkningstal)
+::::
+
+## Udvalgt statistik om Befolkningstal
+
+Et udvalg af tal om befolkningstallet. Flere tal og egne udtræk finder du i
+Statistikbanken.
+
+::: figurebox
+### Udviklingen i antal indbyggere måned for måned
+Her kan du se den månedlige udvikling i antal indbyggere.
+
+{{< dstchart FOLK1AM OMRÅDE=000 Tid=* type=line title="Befolkningstallet den 1. i måneden" >}}
+:::
+
+::: figurebox
+### Udviklingen i antal indbyggere siden 1901
+Her kan du se den årlige udvikling i antal indbyggere siden 1901.
+
+{{< dstchart BEFOLK2 Tid=* type=line title="Befolkningstallet ved årets begyndelse" >}}
+:::
+
+::: figurebox
+### Befolkningstallet fordelt efter alder
+Her kan du se det seneste befolkningstal fordelt efter alder.
+
+{{< dstchart FOLK1AM ALDER=* exclude=IALT Tid=(1) type=column title="Befolkningstallet fordelt efter alder" >}}
+:::
+
+::: figurebox
+### Befolkningstallet fordelt efter kommuner
+Her kan du se det seneste befolkningstal fordelt efter kommuner. Hold
+musen over en kommune for at se tallet.
+
+{{< dstchart FOLK1AM OMRÅDE=* Tid=(1) type=map title="Befolkningstallet fordelt efter kommuner" >}}
+:::
+
+::: docbox
+## Om statistikken: dokumentation, kilder og metode
+
+Få overblik over statistikkens indhold, formål og kvalitet.
+
+<details><summary>Befolkningen</summary>
+
+Kort tekst om statistikken. I en rigtig version kommer den fra
+statistikdokumentationen; her er den fyld.
+
+</details>
+:::
+
+::: statbankbox
+## Brug for flere tal om Befolkningstal?
+
+Du kan selv søge videre i Statistikbanken, fx efter civilstand eller
+geografi. {{< sblink FOLK1AM >}}
+:::
+
+::: contactbox
+## Kontaktperson for denne statistik
+
+**Navn Navnesen** (pladsholder)\
+Telefon: 00 00 00 00\
+Mail: navn@example.org
+:::
+
+## Nyheder og publikationer om Befolkningstal
+
+::: {#alle-nyheder}
+:::

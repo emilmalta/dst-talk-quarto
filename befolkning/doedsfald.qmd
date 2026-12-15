@@ -1,0 +1,94 @@
+---
+title: Dødsfald
+listing:
+  - id: seneste-nyhed
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/latest-news.ejs
+    include:
+      topics: doedsfald
+    sort: date desc
+    max-items: 1
+    date-format: "D.M.YYYY"
+  - id: alle-nyheder
+    contents: ../nyheder/nyheder.yml
+    template: ../_templates/news-grid.ejs
+    include:
+      topics: doedsfald
+    sort: date desc
+    date-format: "D.M.YYYY"
+---
+
+::: keyboxes
+{{< keybox DOD title="Antal døde" href="#udviklingen-i-antal-døde" >}}
+:::
+
+::: intro
+Hvor mange dør om året, i hvilken alder, og af hvad? Tallene omfatter døde
+med folkeregisteradresse i Danmark på dødstidspunktet.
+:::
+
+:::: band
+## Seneste nyhed om Dødsfald
+
+::: {#seneste-nyhed}
+:::
+
+[Gå til alle nyheder og publikationer ↓](#nyheder-og-publikationer-om-dødsfald)
+::::
+
+## Udvalgt statistik om Dødsfald
+
+Et udvalg af tal om dødsfald. Flere tal og egne udtræk finder du i
+Statistikbanken.
+
+::: figurebox
+### Udviklingen i antal døde
+Her kan du se udviklingen i antal døde de seneste 40 år.
+
+{{< dstchart DOD Tid="(-n+40)" type=line title="Antal døde" >}}
+:::
+
+::: figurebox
+### Antallet af døde fordelt efter dødsårsag
+Her kan du se de 15 hyppigste dødsårsager i det senest opgjorte år.
+
+{{< dstchart DODA1 ÅRSAG=* exclude=TOT Tid=(1) type=bar sort=desc top=15 title="Døde fordelt efter dødsårsag" >}}
+:::
+
+::: figurebox
+### Antallet af døde fordelt efter alder
+Her kan du se, hvordan dødsfaldene fordeler sig på alder i det senest
+opgjorte år.
+
+{{< dstchart DOD ALDER=* exclude=TOT Tid=(1) type=column title="Døde fordelt efter alder" >}}
+:::
+
+::: docbox
+## Om statistikken: dokumentation, kilder og metode
+
+<details><summary>Dødsfald</summary>
+
+Kort tekst om statistikken. Fyld i denne demo.
+
+</details>
+:::
+
+::: statbankbox
+## Brug for flere tal om Dødsfald?
+
+Søg videre i Statistikbanken, fx efter dødsårsag, køn eller alder.
+{{< sblink DODA1 >}}
+:::
+
+::: contactbox
+## Kontaktperson for denne statistik
+
+**Navn Navnesen** (pladsholder)\
+Telefon: 00 00 00 00\
+Mail: navn@example.org
+:::
+
+## Nyheder og publikationer om Dødsfald
+
+::: {#alle-nyheder}
+:::

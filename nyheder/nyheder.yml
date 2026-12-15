@@ -1,0 +1,37 @@
+# Demo items. Invented text, written to look like the shape of a news item,
+# not copied from dst.dk. `topics` decides which topic pages show the item.
+- title: "DEMO: Eksempel på en nyhed om befolkningstal"
+  date: 2026-12-10
+  description: >-
+    Dette er en opdigtet demo-nyhed. Her ville en kort indledning stå, typisk
+    en eller to sætninger med det vigtigste tal fra udgivelsen.
+  image: ../nyheder/img/demo-line.svg
+  path: ../index.qmd#demo-1
+  type: Nyt
+  topics: [befolkningstal]
+- title: "DEMO: Eksempel på en analyse om fødsler og dødsfald"
+  date: 2026-11-12
+  description: >-
+    Opdigtet demo-analyse, der viser hvordan et punkt kan høre til flere
+    emnesider på én gang.
+  image: ../nyheder/img/demo-bars.svg
+  path: ../index.qmd#demo-2
+  type: Analyse
+  topics: [foedsler, doedsfald]
+- title: "DEMO: Eksempel på en nyhed om fødsler"
+  date: 2026-02-12
+  description: >-
+    Opdigtet demo-nyhed. Seneste-nyhed-boksen viser altid det nyeste punkt
+    med emnet foedsler.
+  image: ../nyheder/img/demo-bars.svg
+  path: ../index.qmd#demo-3
+  type: Nyt
+  topics: [foedsler]
+- title: "DEMO: Eksempel på en nyhed om dødsfald"
+  date: 2026-04-10
+  description: >-
+    Opdigtet demo-nyhed. Datoen styrer rækkefølgen; teksten er fyld.
+  image: ../nyheder/img/demo-line.svg
+  path: ../index.qmd#demo-4
+  type: Nyt
+  topics: [doedsfald, befolkningstal]
