@@ -113,3 +113,12 @@ details.figurebox-footer {
 .navbar .navbar-title, .navbar .nav-link { color: #fff; }
 .quarto-announcement { font-size: 13px; padding: 4px 1rem; }
 .quarto-announcement .quarto-announcement-content p { margin: 0; }
+
+// ---- Quarto's stock grid listing (listing: type: grid) as stat.gl cards
+.quarto-listing .quarto-grid-item.card {
+  @extend %sg-card;
+  transition: box-shadow .15s ease;
+  &:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .1); }
+  .card-title { font-weight: 800; }
+  .listing-date { color: $sg-ink-soft; }
+}

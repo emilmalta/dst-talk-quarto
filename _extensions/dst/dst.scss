@@ -231,3 +231,11 @@ details.figurebox-footer {
 .dstmap path:hover { stroke: $tp-ink; }
 .dstmap-inset { stroke: $tp-line; }
 .dstmap-tip { border-color: $tp-line; }
+
+// ---- Quarto's stock grid listing (listing: type: grid) as DST news cards
+.quarto-listing .quarto-grid-item.card {
+  border: 1px solid $tp-line; border-radius: 0; box-shadow: none;
+  &:hover { border-color: $tp-blue; }
+  .card-title { font-weight: 700; color: $tp-ink; }
+  .listing-date { color: $tp-blue; }
+}
