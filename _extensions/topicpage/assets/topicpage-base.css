@@ -1,0 +1,155 @@
+/*
+  topicpage-base.css: the neutral look of the components.
+
+  The shortcodes attach this file (with the JS), so keyboxes, charts, maps
+  and figure boxes look clean in any Bootstrap theme, including plain
+  `format: html`. Colours come from Bootstrap's CSS variables, so the
+  components follow whatever theme the page uses.
+
+  Every selector is wrapped in :where(), which gives it zero specificity:
+  a skin (dst.scss, statgl.scss) overrides
+  any of these rules just by naming the same class, whatever order the
+  stylesheets load in.
+
+  The exception is the short block right below. Bootstrap's own element
+  rules (`a` is underlined, headings have a top margin) outrank :where(),
+  so these few resets use plain selectors.
+*/
+a.keybox, a.latest-news, a.news-card { text-decoration: none; color: inherit; }
+.figurebox > :is(h2, h3, h4):first-child { margin-top: 0; }
+
+/* ---- chart colours: series, and the five map classes (light to dark).
+   Skins override these; topicpage.js reads them. ---- */
+:where(:root) {
+  --tp-palette: #0d6efd, #6c757d, #198754, #fd7e14, #6f42c1, #d63384;
+  --tp-map: #dbe8fb, #a6c8f5, #6ea6ee, #2f7fe0, #0a58ca;
+}
+
+/* ---- keyboxes ---- */
+:where(.keyboxes) {
+  display: grid; gap: 1rem 1.5rem; margin: 1.5rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+:where(.keybox) {
+  display: block; padding: 1rem 1.25rem; color: inherit;
+  text-decoration: none; background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, .375rem);
+}
+:where(a.keybox:hover) { border-color: var(--bs-primary); }
+:where(.keybox-title) { font-weight: 600; font-size: .95rem; }
+:where(.keybox-value) { margin: .5rem 0 .25rem; line-height: 1.15; }
+:where(.keybox-number) {
+  font-size: 2.25rem; font-weight: 700; color: var(--bs-primary);
+}
+:where(.keybox-unit) { font-size: 1rem; }
+:where(.keybox-period) { font-size: .85rem; color: var(--bs-secondary-color); }
+
+/* ---- page text helpers ---- */
+:where(.intro) { font-size: 1.25rem; font-weight: 300; }
+
+/* ---- figure box (plain card; the format makes it a two-layer frame) ---- */
+:where(.figurebox) {
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, .375rem);
+  padding: 1.25rem 1.5rem; margin: 2rem 0;
+}
+
+/* ---- charts ---- */
+:where(.dstchart) { margin: 1rem 0 1.5rem; }
+:where(.dstchart-title) { font-weight: 600; }
+:where(.dstchart-subtitle) {
+  font-size: .85rem; color: var(--bs-secondary-color);
+}
+:where(.dstchart-canvas) { position: relative; }
+:where(.dstchart-more) { margin-top: .5rem; font-size: .95rem; }
+
+/* ---- loading and error states ---- */
+@keyframes tp-pulse { 50% { opacity: .45; } }
+:where(.keybox.is-loading .keybox-number) {
+  display: inline-block; width: 6ch; height: 2.25rem; vertical-align: middle;
+  background: var(--bs-secondary-bg);
+  animation: tp-pulse 1.2s ease-in-out infinite;
+}
+:where(.keybox.is-loading .keybox-period) {
+  width: 8ch; background: var(--bs-secondary-bg);
+}
+:where(.dstchart-status) {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--bs-secondary-color); font-size: .9rem;
+  background: var(--bs-body-bg);
+}
+:where(.dstchart.is-loading .dstchart-status) {
+  animation: tp-pulse 1.6s ease-in-out infinite;
+}
+:where(.dstchart.is-error .dstchart-status) { animation: none; }
+:where(.topicpage-error) {
+  color: #a4000f; background: #fff0f0; border-left: 4px solid #a4000f;
+  padding: .6rem .9rem; font-size: .9rem; max-width: 40rem;
+}
+
+/* ---- kommune map (dstchart type=map) ---- */
+:where(.dstmap) { width: 100%; height: 100%; display: block; }
+:where(.dstmap path) {
+  stroke: #fff; stroke-width: .6; stroke-linejoin: round;
+}
+:where(.dstmap path:hover) {
+  stroke: var(--bs-body-color); stroke-width: 1.4;
+}
+:where(.dstmap-inset) {
+  fill: none; stroke: var(--bs-border-color); stroke-width: 1;
+}
+:where(.dstmap-legend) {
+  position: absolute; left: 0; bottom: 0; font-size: 13px;
+  background: rgba(255, 255, 255, .85); padding: .4rem .6rem;
+}
+:where(.dstmap-legend div) { display: flex; align-items: center; gap: .5rem; }
+:where(.dstmap-legend span) { width: 18px; height: 12px; display: inline-block; }
+:where(.dstmap-tip) {
+  position: absolute; pointer-events: none; background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color); padding: .3rem .55rem;
+  font-size: 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+  white-space: nowrap;
+}
+:where(.dstmap-credit) {
+  font-size: 12px; color: var(--bs-secondary-color); margin-top: .25rem;
+}
+
+/* ---- news listings (_templates/latest-news.ejs, news-grid.ejs) ---- */
+:where(.latest-news) {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem; align-items: center; padding: 1rem;
+  color: inherit; text-decoration: none;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, .375rem);
+}
+:where(.latest-news img) {
+  width: 100%; max-height: 200px; object-fit: contain;
+}
+@media (max-width: 768px) {
+  :where(.latest-news) { grid-template-columns: 1fr; }
+}
+:where(.latest-news-date, .news-card-date) {
+  font-size: .9rem; color: var(--bs-secondary-color);
+}
+:where(.latest-news-title, .news-card-title) {
+  font-weight: 600; margin: .25rem 0;
+}
+:where(.news-grid) {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+:where(.news-card) {
+  display: flex; flex-direction: column; padding: .9rem;
+  color: inherit; text-decoration: none;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, .375rem);
+}
+:where(.news-card:hover, .latest-news:hover) { border-color: var(--bs-primary); }
+:where(.news-card img) {
+  width: 100%; height: 130px; object-fit: contain; margin: .6rem 0;
+}
+:where(.news-card-type) {
+  margin-top: auto; font-size: .75rem; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--bs-secondary-color);
+}

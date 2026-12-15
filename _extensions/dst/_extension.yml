@@ -1,0 +1,20 @@
+title: DST-like look for topic pages
+author: Emil Malta
+version: 0.1.0
+quarto-required: ">=1.4.0"
+contributes:
+  # format: dst-html. The components (shortcodes, base CSS, JS) come from
+  # the topicpage extension; this adds the DST look and the figure box
+  # frame + footer (the topicpage extension's figurebox filter).
+  formats:
+    html:
+      theme:
+        - default
+        - dst.scss
+      filters:
+        - path: ../topicpage/figurebox.lua
+          at: post-quarto
+      # dst.dk's content runs to the right edge: no table of contents and
+      # no margin column. A page can still set these itself.
+      toc: false
+      page-layout: full

@@ -1,0 +1,19 @@
+title: stat.gl look for topic pages
+author: Emil Malta
+version: 0.1.0
+quarto-required: ">=1.4.0"
+contributes:
+  # format: statgl-html. Same components as dst-html (from the topicpage
+  # extension); only the look differs. The look is taken from statwww's
+  # statglshortcodes/styles.css: Inter Tight, #007F99, white cards with
+  # 24px corners and a soft shadow, kpicard-style key figures.
+  formats:
+    html:
+      theme:
+        - default
+        - statgl.scss
+      filters:
+        - path: ../topicpage/figurebox.lua
+          at: post-quarto
+      # stat.gl pages keep Quarto's table of contents on the right
+      toc: true

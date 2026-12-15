@@ -1,0 +1,233 @@
+/*-- scss:defaults --*/
+
+// Roboto + Roboto Condensed (keybox numbers), as on dst.dk. Quarto's docs
+// put font @imports in the defaults section so they land first in the CSS.
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap");
+
+// Colours sampled from dst.dk. This file only sets Bootstrap 5 variables
+// and styles the components' classes; the layout comes from the base CSS.
+$tp-blue: #0074C6;
+$tp-ink: #002E2E;
+$tp-soft: #F4F7FC;
+$tp-soft-2: #EEF3FA;
+$tp-line: #e4e4e4;
+
+$primary: $tp-blue;
+$body-color: $tp-ink;
+$headings-color: $tp-ink;
+$link-color: $tp-blue;
+$link-decoration: none;
+$font-family-sans-serif: Roboto, "Helvetica Neue", Helvetica, Arial,
+  system-ui, sans-serif;
+$headings-font-weight: 700;
+$font-size-root: 18px;          // dst.dk body text is 18px...
+$font-size-base: 1rem;
+$line-height-base: 1.6;         // ...with a 1.6 line height
+$grid-sidebar-width: 252px;     // dst.dk's left column at 1024px
+$breadcrumb-divider: quote("›");
+$breadcrumb-font-size: 14px;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+$navbar-bg: #ffffff;
+$navbar-fg: $tp-ink;
+$navbar-hl: $tp-blue;
+$sidebar-bg: #ffffff;
+$sidebar-fg: $tp-ink;
+$sidebar-hl: $tp-ink;
+$footer-bg: $tp-soft;
+$footer-fg: $tp-ink;
+
+/*-- scss:rules --*/
+
+// chart colours, read by topicpage.js
+:root {
+  --tp-palette: #0074C6, #002E2E, #00A0DC, #7A9C3A, #C24B00, #7F5AA2;
+  --tp-map: #DCE9F6, #A9CBEA, #6FA6D8, #2F80C3, #0B5394;
+}
+
+// Sizes measured on dst.dk at a 1024px viewport
+h1.title { font-size: 50px; line-height: 65px; margin: 28px 0 0; }
+h2 { font-size: 1.75rem; border-bottom: none; margin-top: 2.5rem; }
+h3 { font-size: 1.5rem; }
+
+// ---- main column: a gutter so text doesn't hug the sidebar.
+// dst.dk insets content 31px. With the sidebar showing (>= 992px) Quarto
+// adds no gutter of its own, so we add 31px; below that Quarto's page grid
+// already gives ~27px, so we add nothing rather than doubling it.
+main.content { padding-left: 31px; padding-right: 31px; }
+@media (max-width: 991.98px) {
+  main.content { padding-left: 0; padding-right: 0; }
+  // Quarto's main already starts below some space; together with the
+  // crumb bar this gives dst.dk's ~28px between crumbs and h1
+  h1.title { margin-top: 10px; }
+}
+
+// ---- header rhythm: dst.dk has a 120px header plus a breadcrumb row
+// before the h1. We keep Quarto's navbar and add air around the crumbs.
+#title-block-header { margin-top: 0; }
+.quarto-title-breadcrumbs, nav.quarto-page-breadcrumbs {
+  padding-top: 24px; padding-bottom: 14px;
+}
+
+// ---- breadcrumbs like dst.dk: 14px, blue links, current page dark, ›
+.breadcrumb {
+  font-size: 14px; margin-bottom: 0;
+  .breadcrumb-item a { color: $tp-blue; }
+  .breadcrumb-item:last-child a { color: $tp-ink; pointer-events: none; }
+  .breadcrumb-item + .breadcrumb-item::before {
+    color: $tp-ink; padding: 0 .6rem;
+  }
+}
+// Below 992px Quarto moves the crumbs into a bar with a sidebar toggle in
+// front. dst.dk shows a plain crumb row there, so we hide the toggle; the
+// navbar menu still links to the section.
+.quarto-secondary-nav {
+  .quarto-btn-toggle { display: none; }
+  padding: 14px 0 !important; border-bottom: none !important;
+  box-shadow: none !important; background: #fff;
+  // line the crumbs up with the content column (Quarto's ~27px gutter)
+  .quarto-page-breadcrumbs { padding: 0 0 0 18px; }
+  .breadcrumb-item a { color: $tp-blue !important; }
+  .breadcrumb-item:last-child a { color: $tp-ink !important; }
+}
+
+// ---- demo banner: a slim strip above the navbar, not in the content
+.quarto-announcement {
+  font-size: 13px; padding: 4px 1rem; margin: 0;
+  .quarto-announcement-content p { margin: 0; }
+}
+
+// ---- navbar
+.navbar { border-bottom: 1px solid $tp-line; }
+
+// ---- left sidebar like dst.dk: boxed rows, active row with a blue bar
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container
+  .sidebar-item-text {
+  color: $tp-blue; font-size: 1.15rem; font-weight: 400;
+}
+#quarto-sidebar .sidebar-section .sidebar-item {
+  border-bottom: 1px solid $tp-line;
+  .sidebar-link { padding: .6rem 1rem; font-size: .95rem; }
+  .sidebar-link.active {
+    font-weight: 700; border-left: 4px solid $tp-blue; padding-left: .75rem;
+  }
+}
+
+// ---- intro paragraph
+.intro { font-size: 24px; line-height: 36px; margin: 1.5rem 0 2rem; font-weight: 400; }
+
+// ---- keyboxes
+// Measured on dst.dk: 2 equal columns with a 60px gap, at 1024px and at
+// 800px alike; one column on phones. Box padding 10/10/0/20.
+.keyboxes {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 60px;
+  margin: 35px 0 1.5rem;
+  @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+.keybox {
+  display: block; background: $tp-soft; padding: 10px 10px 23px 20px;
+  color: $tp-ink; text-decoration: none; border: 0;
+}
+a.keybox:hover { background: $tp-soft-2; }
+.keybox-title {
+  font-weight: 600; font-size: 17px; line-height: 1.3; margin: 22px 0 12px;
+}
+.keybox-value { margin: 3px 0 0; line-height: 72px; }
+.keybox-number {
+  font-family: "Roboto Condensed", Roboto, sans-serif;
+  color: rgb(0, 116, 198); font-weight: 700; font-size: 45px;
+}
+.keybox-unit { font-size: 20px; }
+.keybox-period { font-size: 14px; margin-top: 20px; color: $tp-ink; }
+// dst.dk bumps the number to 50px/80px when the sidebar is gone
+@media (max-width: 991.98px) {
+  .keybox { padding-bottom: 15px; }
+  .keybox-value { line-height: 80px; }
+  .keybox-number { font-size: 50px; }
+}
+
+// ---- full-width soft band (used by "Seneste nyhed")
+.band {
+  background: $tp-soft; padding: 2rem 0 1.5rem; margin: 2rem 0;
+  box-shadow: 0 0 0 100vmax $tp-soft; clip-path: inset(0 -100vmax);
+  h2 { margin-top: 0; }
+}
+
+// ---- latest news (listing template: _templates/latest-news.ejs)
+.latest-news {
+  display: grid; grid-template-columns: 2fr 3fr; gap: 2rem;
+  background: #fff; padding: 1.5rem 2rem; color: $tp-ink;
+  text-decoration: none; align-items: center; border: 0;
+  img { width: 100%; max-height: 230px; object-fit: contain; }
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+.latest-news-date, .news-card-date { color: $tp-blue; font-size: .95rem; }
+.latest-news-title { font-weight: 700; margin: .4rem 0; }
+.latest-news:hover { background: $tp-soft-2; }
+
+// ---- figure box
+// Two layers, as on dst.dk: a pale frame (.figurebox) around a white card
+// (.figurebox-inner). The figurebox filter writes both divs.
+.figurebox { background: $tp-soft; padding: 15px; margin: 40px 0 0; border: 0; }
+.figurebox-inner { background: #fff; padding: 30px; }
+.figurebox-inner > :is(h2, h3, h4) {
+  margin-top: 0; font-size: 30px; font-weight: 600;
+}
+.figurebox-intro { margin: .75rem 0 1.25rem; max-width: 910px; }
+.dstchart { margin-bottom: 1.5rem; }
+.dstchart-title { font-weight: 700; font-size: 1.15rem; }
+.dstchart-subtitle { font-size: .85rem; color: $tp-ink; }
+.dstchart-more { margin-top: .75rem; }
+
+details.figurebox-footer {
+  border: 1px solid $tp-line; background: $tp-soft; max-width: 910px;
+  summary {
+    color: $tp-blue; font-weight: 600; padding: 1.1rem 1.5rem;
+    cursor: pointer;
+  }
+  dl, p { padding: 0 1.5rem; }
+  dt { margin-top: .5rem; }
+  dd { margin-bottom: .25rem; }
+  &[open] { padding-bottom: .75rem; }
+}
+
+// ---- plain-markdown boxes
+.docbox { border: 14px solid $tp-soft; padding: 1.75rem; margin: 2.5rem 0; }
+.docbox details {
+  border: 1px solid $tp-line; background: $tp-soft; margin-top: .75rem;
+  summary {
+    color: $tp-blue; font-weight: 600; padding: 1rem 1.5rem; cursor: pointer;
+  }
+  > :not(summary) { padding: 0 1.5rem; }
+}
+.statbankbox { background: $tp-soft; padding: 1.75rem; margin: 2.5rem 0; }
+.statbankbox h2, .docbox h2, .contactbox h2 { margin-top: 0; }
+.contactbox { border: 14px solid $tp-soft; padding: 1.75rem; margin: 2.5rem 0; }
+
+// ---- news grid (listing template: _templates/news-grid.ejs)
+.news-grid {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.news-card {
+  display: flex; flex-direction: column; background: #fff;
+  border: 1px solid $tp-line; padding: 1rem; color: $tp-ink;
+  text-decoration: none;
+  img { width: 100%; height: 150px; object-fit: contain; margin: .75rem 0; }
+  &:hover { border-color: $tp-blue; }
+}
+.news-card-title { font-weight: 700; }
+.news-card-type {
+  margin-top: auto; font-size: .8rem; text-transform: uppercase; color: $tp-ink;
+  letter-spacing: .05em;
+}
+
+// ---- loading state and map: the base stylesheet
+// (assets/topicpage-base.css) does the layout; the skin only recolours.
+.keybox.is-loading .keybox-number,
+.keybox.is-loading .keybox-period { background: $tp-soft-2; }
+.dstmap path:hover { stroke: $tp-ink; }
+.dstmap-inset { stroke: $tp-line; }
+.dstmap-tip { border-color: $tp-line; }

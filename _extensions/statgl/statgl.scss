@@ -1,0 +1,115 @@
+/*-- scss:defaults --*/
+
+// stat.gl's look, from statwww (statglshortcodes/styles.css and the
+// statgl R package's colours). Only the skin: the components and their
+// neutral layout come from the topicpage extension.
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap");
+
+$sg-brand: #007F99;
+$sg-brand-ink: #00586B;
+$sg-ink: #1f2937;
+$sg-ink-soft: #4b5563;
+$sg-paper: #f7f7f8;
+$sg-line: rgba(0, 0, 0, .08);
+$sg-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+$sg-radius: 24px;
+
+$primary: $sg-brand;
+$body-color: $sg-ink;
+$headings-color: $sg-ink;
+$link-color: $sg-brand;
+$link-decoration: none;
+$font-family-sans-serif: "Inter Tight", "Inter", system-ui, sans-serif;
+$navbar-bg: $sg-brand;
+$navbar-fg: #ffffff;
+$navbar-hl: #ffffff;
+$footer-bg: $sg-paper;
+$footer-fg: $sg-ink-soft;
+
+/*-- scss:rules --*/
+
+// chart colours, read by topicpage.js: statgl's "main" palette and a
+// light-to-dark ramp from its lightgrey to darkblue
+:root {
+  --tp-palette: #007F99, #faa41a, #94BB1F, #F97242, #004459, #CEE007;
+  --tp-map: #e3f0f3, #a9d3dc, #5eaebf, #007F99, #004459;
+}
+
+a:hover { text-decoration: underline; }
+h1.title { color: $sg-brand; font-weight: 600; }
+h2 { font-weight: 600; border-bottom: none; margin-top: 2.5rem; }
+.intro { font-size: 1.15rem; line-height: 1.6; margin: 1rem 0 1.5rem; }
+
+// the white card every stat.gl component sits on
+%sg-card {
+  background: #fff; border: 1px solid $sg-line; border-radius: $sg-radius;
+  box-shadow: $sg-shadow;
+}
+
+// ---- key figures: stat.gl's kpicard (value, then title, then subtitle,
+// centred)
+.keyboxes { gap: 1.25rem; margin: 1.5rem 0 2rem; }
+.keybox {
+  @extend %sg-card;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  padding: 1.5rem; min-height: 9rem;
+  transition: box-shadow .15s ease;
+}
+a.keybox:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .1); }
+.keybox-value {
+  order: 1; margin: 0 0 .35rem; line-height: 1.1;
+}
+.keybox-number {
+  color: $sg-ink; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+}
+.keybox-unit { color: $sg-ink; font-weight: 700; }
+.keybox-title { order: 2; font-size: .85rem; font-weight: 700; }
+.keybox-period { order: 3; color: $sg-ink-soft; font-size: .95rem; }
+.keybox.is-loading .keybox-number,
+.keybox.is-loading .keybox-period { background: #f1f2f2; }
+
+// ---- figure box: stat.gl's shorty card
+.figurebox {
+  @extend %sg-card;
+  padding: 1.25rem 1.5rem 1rem; margin: 0 0 1.5rem;
+}
+.figurebox-inner > :is(h2, h3, h4) {
+  margin-top: 0; font-size: 1.6rem; font-weight: 500;
+  padding-bottom: .5rem; margin-bottom: .6rem;
+  border-bottom: 1px solid $sg-line;
+}
+.figurebox-intro { margin-bottom: 1rem; }
+.dstchart-title { font-weight: 700; font-size: 1.05rem; }
+.dstchart-subtitle { color: $sg-ink-soft; }
+.dstchart-more { font-size: 1rem; }
+details.figurebox-footer {
+  border-top: 1px solid $sg-line; margin-top: .5rem; padding-top: .5rem;
+  color: $sg-ink-soft; font-size: .9rem;
+  summary { color: $sg-brand-ink; font-weight: 600; cursor: pointer; }
+  dl { margin: .5rem 0 0; }
+  dt { font-weight: 600; color: $sg-ink; }
+}
+
+// ---- news
+.latest-news, .news-card { @extend %sg-card; border-color: $sg-line; }
+.latest-news { padding: 1.25rem 1.5rem; }
+.latest-news:hover, .news-card:hover {
+  border-color: $sg-line; box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+}
+.latest-news-date, .news-card-date { color: $sg-ink-soft; }
+.latest-news-title, .news-card-title { font-weight: 800; }
+.news-card { padding: 1rem 1.1rem; }
+.news-card-type { color: $sg-brand-ink; font-weight: 700; }
+
+// ---- map
+.dstmap path:hover { stroke: $sg-ink; }
+.dstmap-legend { border-radius: 10px; }
+.dstmap-tip { border-radius: 8px; border-color: $sg-line; }
+
+// ---- statwww-style navbar and banner
+.navbar { box-shadow: none; }
+.navbar .navbar-title, .navbar .nav-link { color: #fff; }
+.quarto-announcement { font-size: 13px; padding: 4px 1rem; }
+.quarto-announcement .quarto-announcement-content p { margin: 0; }
