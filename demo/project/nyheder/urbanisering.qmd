@@ -1,0 +1,9 @@
+---
+title: "Større urbanisering"
+date: 2026-10-08
+description: "Flere bor i de store byer."
+---
+
+Befolkningstallet i de fire største kommuner, måned for måned.
+
+{{< dstchart FOLK1AM OMRÅDE=101,751,461,561 title="Befolkningstallet i København, Aarhus, Odense og Esbjerg" >}}

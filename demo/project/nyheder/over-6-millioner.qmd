@@ -1,0 +1,12 @@
+---
+title: "Befolkningen er over 6 millioner"
+date: 2026-12-10
+description: "Danmark har nu over 6 millioner indbyggere."
+---
+
+{{< keybox FOLK1AM OMRÅDE=000 title="Befolkningstallet i Danmark" >}}
+
+Befolkningstallet er over 6 millioner. Tallet ovenfor hentes fra
+Statistikbanken, når siden åbnes.
+
+{{< dstchart FOLK1AM OMRÅDE=000 Tid=(-n+24) title="Befolkningstallet de seneste 24 måneder" >}}

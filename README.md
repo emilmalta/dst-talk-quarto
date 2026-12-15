@@ -59,7 +59,8 @@ Her kan du se den månedlige udvikling.
 - **dstchart** varies at most two variables: time (or the first) on the x
   axis, the other as series. The time defaults to all periods. Options:
   `type=line|column|bar|map`, `title`, `subtitle`, `exclude`,
-  `sort=asc|desc`, `top`, `height`. `type=map` draws the 99 kommuner.
+  `sort=asc|desc`, `top`, `height`, and `aggregate=sum` (one line, summed
+  over everything but time). `type=map` draws the 99 kommuner.
 - **figurebox** is a div: the first heading is its title, the first
   paragraph its intro, the rest its body. Plain text, so translation tools
   see it.
@@ -69,11 +70,11 @@ Charts draw when they scroll into view and respect reduced motion.
 ## The demo
 
 `demo/` holds the talk's stages, each the finished state of one step: a
-blank page, `quarto add`, key figures, a chart, figure boxes, news, then
-`statgl-html`, then `dst-html`, and finally the map.
+blank page, `quarto add`, key figures, a figure box, all the topic page's
+charts and the map, three news posts, then `statgl-html`, then `dst-html`.
 
 ```bash
-demo/stage.sh 1          # stages: 1 2 3 4 5 6 7a 7b 8
+demo/stage.sh 1          # stages: 1 2 3 4 5 6 7a 7b
 cd ~/dst-talk-demo && quarto preview
 ```
 

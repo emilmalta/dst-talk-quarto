@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: demo/stage.sh N        (N = 1 2 3 4 5 6 7a 7b 8)
+# Usage: demo/stage.sh N        (N = 1 2 3 4 5 6 7a 7b)
 #
 # Puts the demo's work folder in the finished state of stage N and renders
 # it. Use it to rehearse, or to jump ahead if live typing goes wrong.
@@ -10,18 +10,24 @@ here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$here")"
 work="${DEMO_WORK:-$HOME/dst-talk-demo}"
 
-n="${1:?usage: stage.sh N (1 2 3 4 5 6 7a 7b 8)}"
-num="${n%%[ab]}"   # 7a -> 7, for the comparisons below
-src="$(ls "$here"/0"$n"-*.qmd 2>/dev/null | head -1)"
+n="${1:?usage: stage.sh N (1 2 3 4 5 6 7a 7b)}"
+# Stages 7a and 7b are stage 6 in another format
+case "$n" in
+  7a) page=6; format=statgl-html ;;
+  7b) page=6; format=dst-html ;;
+  *)  page="$n"; format=html ;;
+esac
+src="$(ls "$here"/0"$page"-*.qmd 2>/dev/null | head -1)"
 [ -n "$src" ] || { echo "no stage $n in $here" >&2; exit 1; }
 
 mkdir -p "$work"
-cp "$here/project/_quarto.yml" "$work/_quarto.yml"
+sed "s/^format: html$/format: $format/" "$here/project/_quarto.yml" \
+  > "$work/_quarto.yml"
 
 # Stage 2 is `quarto add`. It runs once; stage 1 starts over. Set
 # DEMO_LOCAL=1 to copy the extensions from this checkout instead (no
 # network, or unpushed changes).
-if [ "$num" -lt 2 ]; then
+if [ "$page" -lt 2 ]; then
   rm -rf "${work:?}/_extensions"
 elif [ ! -d "$work/_extensions" ]; then
   if [ -n "${DEMO_LOCAL:-}" ]; then
@@ -33,16 +39,13 @@ elif [ ! -d "$work/_extensions" ]; then
   fi
 fi
 
-# Stage 6 brings the news: a yml of items, two templates, two images.
-rm -rf "${work:?}/nyheder" "${work:?}/_templates"
-if [ "$num" -ge 6 ]; then
-  mkdir -p "$work/nyheder"
-  cp "$here/project/nyheder/nyheder.yml" "$work/nyheder/"
-  cp -R "$root/nyheder/img" "$work/nyheder/"
-  cp -R "$root/_templates" "$work/"
+# Stage 6 brings the news: three short posts in nyheder/
+rm -rf "${work:?}/nyheder"
+if [ "$page" -ge 6 ]; then
+  cp -R "$here/project/nyheder" "$work/"
 fi
 
 cp "$src" "$work/index.qmd"
-echo "stage $n: $(basename "$src") -> $work/index.qmd"
+echo "stage $n: $(basename "$src") as $format -> $work/index.qmd"
 cd "$work" && quarto render 2>&1 | grep -E "WARN|ERROR" || true
 echo "rendered: $work/_site/index.html"

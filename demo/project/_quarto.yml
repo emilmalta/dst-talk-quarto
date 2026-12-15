@@ -2,10 +2,15 @@
 # the "blank" project we start from, plus the demo disclaimer.
 project:
   type: website
-  resources:
-    - nyheder/img/
+
+# stage.sh sets the format: html, then statgl-html, then dst-html. It is
+# set here, not in index.qmd, so the news pages change look too.
+format: html
 
 lang: da
+# Danish long dates ("10. december") start like a numbered list and break
+# the listing's markdown
+date-format: "D.M.YYYY"
 
 website:
   title: "Emnesider · demo"

@@ -48,7 +48,7 @@ end
 local function add_js()
   quarto.doc.add_html_dependency({
     name = "topicpage",
-    version = "0.1.0",
+    version = "0.1.1",
     scripts = { "assets/chart.umd.min.js", "assets/topicpage.js" },
     -- the components' neutral look; a skin (dst-html, statgl-html)
     -- styles the same classes on top

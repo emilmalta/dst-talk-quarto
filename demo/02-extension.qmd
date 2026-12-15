@@ -1,6 +1,5 @@
 ---
 title: Befolkningstal
-format: html
 ---
 
 <!-- Stage 2: `quarto add emilmalta/dst-talk-quarto` has put the
